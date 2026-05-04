@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+if [ -z "$1" ]; then
+  echo "Error: Please specify a template name."
+  echo "Usage: flake <templateName>"
+  exit 1
+fi
+
+template=$1
+registry_path="$HOME/templates/"
+
+nix flake init -t "$registry_path#$template"
+
+if [ -f .envrc ]; then
+  echo "Found .envrc, allowing direnv"
+else
+  echo "use flake" > .envrc
+fi
+direnv allow
+
+echo "Finished intializing template for $template"
